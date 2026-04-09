@@ -14,7 +14,9 @@
 				}"
 			/>
 		</div>
-		<p v-else class="empty-state">No weeknotes yet.</p>
+		<p v-else class="empty-state">
+			No weeknotes yet.
+		</p>
 	</div>
 </template>
 

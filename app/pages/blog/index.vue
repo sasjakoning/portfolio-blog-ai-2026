@@ -14,7 +14,9 @@
 				}"
 			/>
 		</div>
-		<p v-else class="empty-state">No posts yet.</p>
+		<p v-else class="empty-state">
+			No posts yet.
+		</p>
 	</div>
 </template>
 

@@ -1,14 +1,22 @@
 <template>
 	<article v-editable="blok" class="sb-project">
 		<header class="sb-project__header">
-			<h1 class="sb-project__title">{{ blok.title }}</h1>
+			<h1 class="sb-project__title">
+				{{ blok.title }}
+			</h1>
 			<div v-if="blok.tags?.length" class="sb-project__tags">
 				<AtomTag v-for="tag in blok.tags" :key="tag" :label="tag" />
 			</div>
-			<p v-if="blok.description" class="sb-project__description">{{ blok.description }}</p>
+			<p v-if="blok.description" class="sb-project__description">
+				{{ blok.description }}
+			</p>
 			<div v-if="blok.url || blok.repo" class="sb-project__links">
-				<AtomButton v-if="blok.url" :to="blok.url" size="s">Visit project</AtomButton>
-				<AtomButton v-if="blok.repo" :to="blok.repo" variant="secondary" size="s">View source</AtomButton>
+				<AtomButton v-if="blok.url" :to="blok.url" size="s">
+					Visit project
+				</AtomButton>
+				<AtomButton v-if="blok.repo" :to="blok.repo" variant="secondary" size="s">
+					View source
+				</AtomButton>
 			</div>
 		</header>
 		<div class="sb-project__body prose" v-html="renderedBody" />
@@ -16,8 +24,8 @@
 </template>
 
 <script setup lang="ts">
-import { renderRichText } from '@storyblok/nuxt'
 import type { SbProjectContent } from '~/types/storyblok'
+import { renderRichText } from '@storyblok/nuxt'
 
 const props = defineProps<{
 	blok: SbProjectContent

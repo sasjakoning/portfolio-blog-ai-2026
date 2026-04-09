@@ -1,10 +1,14 @@
 <template>
 	<NuxtLink :to="`/${project.fullSlug}`" class="molecule-project-card">
-		<h2 class="molecule-project-card__title">{{ project.title }}</h2>
+		<h2 class="molecule-project-card__title">
+			{{ project.title }}
+		</h2>
 		<div v-if="project.tags?.length" class="molecule-project-card__tags">
 			<AtomTag v-for="tag in project.tags" :key="tag" :label="tag" />
 		</div>
-		<p v-if="project.description" class="molecule-project-card__description">{{ project.description }}</p>
+		<p v-if="project.description" class="molecule-project-card__description">
+			{{ project.description }}
+		</p>
 	</NuxtLink>
 </template>
 

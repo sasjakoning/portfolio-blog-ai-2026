@@ -6,8 +6,12 @@
 				<AtomTag v-for="tag in post.tags" :key="tag" :label="tag" />
 			</div>
 		</div>
-		<h2 class="molecule-post-card__title">{{ post.title }}</h2>
-		<p v-if="post.excerpt" class="molecule-post-card__excerpt">{{ post.excerpt }}</p>
+		<h2 class="molecule-post-card__title">
+			{{ post.title }}
+		</h2>
+		<p v-if="post.excerpt" class="molecule-post-card__excerpt">
+			{{ post.excerpt }}
+		</p>
 	</NuxtLink>
 </template>
 
@@ -19,7 +23,8 @@ const props = defineProps<{
 }>()
 
 const formattedDate = computed(() => {
-	if (!props.post.date) return ''
+	if (!props.post.date)
+		return ''
 	return new Date(props.post.date).toLocaleDateString('en-GB', {
 		day: 'numeric',
 		month: 'long',

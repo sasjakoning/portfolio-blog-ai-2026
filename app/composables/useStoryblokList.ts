@@ -18,8 +18,7 @@ export async function useStoryblokList<T = Record<string, unknown>>(
 			content_type: options.contentType,
 			per_page: options.perPage ?? 50,
 			sort_by: options.sortBy,
-		}).then(res => res.data.stories as ISbStoryData<T>[]).catch(() => [] as ISbStoryData<T>[]),
-	)
+		}).then(res => res.data.stories as ISbStoryData<T>[]).catch(() => [] as ISbStoryData<T>[]))
 
 	return data.value ?? []
 }

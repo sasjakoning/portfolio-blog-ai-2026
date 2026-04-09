@@ -9,8 +9,7 @@ export async function useStoryblokPage(slug: string): Promise<ISbStoryData | nul
 	const { data } = await useAsyncData(`story:${slug}`, () =>
 		useStoryblokApi().get(`cdn/stories/${slug}`, {
 			version: import.meta.dev ? 'draft' : 'published',
-		}).then(res => res.data.story).catch(() => null),
-	)
+		}).then(res => res.data.story).catch(() => null))
 
 	if (data.value) {
 		useStoryblokBridge(
