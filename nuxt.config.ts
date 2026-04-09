@@ -51,7 +51,6 @@ export default defineNuxtConfig({
 	vite: {
 		css: {
 			preprocessorOptions: {
-				// eslint-disable-next-line @typescript-eslint/no-explicit-any
 				scss: {
 					api: 'modern-compiler',
 					additionalData: '@use "~/assets/scss/mixins/media" as *;',

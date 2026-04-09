@@ -7,16 +7,20 @@
 					<AtomTag v-for="tag in blok.tags" :key="tag" :label="tag" />
 				</div>
 			</div>
-			<h1 class="sb-blog-post__title">{{ blok.title }}</h1>
-			<p v-if="blok.excerpt" class="sb-blog-post__excerpt">{{ blok.excerpt }}</p>
+			<h1 class="sb-blog-post__title">
+				{{ blok.title }}
+			</h1>
+			<p v-if="blok.excerpt" class="sb-blog-post__excerpt">
+				{{ blok.excerpt }}
+			</p>
 		</header>
 		<div class="sb-blog-post__body prose" v-html="renderedBody" />
 	</article>
 </template>
 
 <script setup lang="ts">
-import { renderRichText } from '@storyblok/nuxt'
 import type { SbBlogPostContent } from '~/types/storyblok'
+import { renderRichText } from '@storyblok/nuxt'
 
 const props = defineProps<{
 	blok: SbBlogPostContent
@@ -25,7 +29,8 @@ const props = defineProps<{
 const renderedBody = computed(() => renderRichText(props.blok.body))
 
 const formattedDate = computed(() => {
-	if (!props.blok.date) return ''
+	if (!props.blok.date)
+		return ''
 	return new Date(props.blok.date).toLocaleDateString('en-GB', {
 		day: 'numeric',
 		month: 'long',

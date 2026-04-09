@@ -13,7 +13,9 @@
 				}"
 			/>
 		</div>
-		<p v-else class="empty-state">No projects yet.</p>
+		<p v-else class="empty-state">
+			No projects yet.
+		</p>
 	</div>
 </template>
 

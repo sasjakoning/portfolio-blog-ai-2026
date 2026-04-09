@@ -1,11 +1,19 @@
 <template>
 	<div class="page-home">
 		<section class="page-home__hero">
-			<h1 class="page-home__name">Sasja Koning</h1>
-			<p class="page-home__tagline">Designer and frontend developer.</p>
+			<h1 class="page-home__name">
+				Sasja Koning
+			</h1>
+			<p class="page-home__tagline">
+				Designer and frontend developer.
+			</p>
 			<div class="page-home__actions">
-				<AtomButton to="/blog">Read my blog</AtomButton>
-				<AtomButton to="/projects" variant="secondary">See my projects</AtomButton>
+				<AtomButton to="/blog">
+					Read my blog
+				</AtomButton>
+				<AtomButton to="/projects" variant="secondary">
+					See my projects
+				</AtomButton>
 			</div>
 		</section>
 	</div>

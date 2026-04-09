@@ -53,4 +53,3 @@ const navItems = [
 	{ label: 'Links', to: '/links' },
 ]
 </script>
-
