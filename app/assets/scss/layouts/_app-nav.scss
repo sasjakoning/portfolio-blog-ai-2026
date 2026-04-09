@@ -1,0 +1,123 @@
+@use "../mixins/media" as *;
+
+$nav-width: 14rem;
+$z-nav: 100;
+
+.app-nav {
+    // Mobile: nothing visible except the toggle
+    position: relative;
+    z-index: $z-nav;
+
+    @include desktop {
+        // Desktop: fixed vertical sidebar
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: $nav-width;
+        height: 100dvh;
+        padding: var(--space-xl) var(--space-l);
+        border-right: var(--space-stroke-s) solid var(--color-alt);
+        background-color: var(--color-background);
+    }
+}
+
+.app-nav__toggle {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: var(--space-m);
+    right: var(--space-m);
+    z-index: $z-nav + 1;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--space-corner-m);
+    color: var(--color-text);
+    background-color: var(--color-background);
+    box-shadow: 0 1px 4px rgb(0 0 0 / 10%);
+
+    @include desktop {
+        display: none;
+    }
+}
+
+.app-nav__menu {
+    // Mobile: full-screen overlay, hidden by default
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    inset: 0;
+    z-index: $z-nav;
+    visibility: hidden;
+    opacity: 0;
+    background-color: var(--color-background);
+    transition: opacity .2s ease, visibility .2s ease;
+
+    @include desktop {
+        display: block;
+        position: static;
+        visibility: visible;
+        opacity: 1;
+        background-color: transparent;
+        transition: none;
+    }
+
+    .app-nav--open & {
+        visibility: visible;
+        opacity: 1;
+    }
+}
+
+.app-nav__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-l);
+    text-align: center;
+
+    @include desktop {
+        gap: var(--space-s);
+        text-align: left;
+    }
+}
+
+.app-nav__link {
+    display: block;
+    padding: var(--space-xs) var(--space-s);
+    border-radius: var(--space-corner-m);
+    font-weight: 500;
+    font-size: 1.25rem;
+    color: var(--color-tertiary);
+    transition: color .15s ease, background-color .15s ease;
+
+    @include desktop {
+        font-size: 1rem;
+    }
+
+    &:hover {
+        color: var(--color-text);
+        background-color: var(--color-alt);
+    }
+
+    &[aria-current='page'] {
+        font-weight: 700;
+        color: var(--color-text);
+    }
+}
+
+.app-nav__backdrop {
+    display: none;
+
+    @include desktop {
+        display: none !important;
+    }
+
+    .app-nav--open & {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: $z-nav - 1;
+    }
+}

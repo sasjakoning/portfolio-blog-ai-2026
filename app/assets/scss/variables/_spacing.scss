@@ -1,0 +1,20 @@
+@layer reset, default, atom, molecule, organism;
+
+:root {
+    --space: 0;
+    --space-xxs: .25rem; // 4px
+    --space-xs: .375rem; // 6px
+    --space-s: .5rem; // 8px
+    --space-m: 1rem; // 16px
+    --space-l: 1.5rem; // 24px
+    --space-xl: 2rem; // 32px
+    --space-xxl: 3rem; // 48px
+    --space-xxxl: 4rem; // 64px
+    --space-corner: 0;
+    --space-corner-s: .25rem; // 4px
+    --space-corner-m: .375rem; // 6px
+    --space-corner-l: .5rem; // 8px
+    --space-corner-xl: 1rem; // 16px
+    --space-stroke-s: 1px; // 1px
+    --space-stroke-m: 2px; // 2px
+}

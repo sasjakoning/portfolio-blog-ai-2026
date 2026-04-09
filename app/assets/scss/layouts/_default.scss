@@ -1,0 +1,39 @@
+@use "../mixins/media" as *;
+
+$nav-width: 14rem;
+
+.skip-to-content {
+    position: absolute;
+    top: -10rem;
+    left: -10rem;
+    z-index: 200;
+    padding: var(--space-m);
+    border-radius: var(--space-corner-m);
+    color: var(--color-text);
+    background-color: var(--color-background);
+    box-shadow: 0 2px 8px rgb(0 0 0 / 15%);
+
+    &:focus {
+        top: var(--space-m);
+        left: var(--space-m);
+    }
+}
+
+.layout-default {
+    display: block;
+    min-height: 100dvh;
+
+    @include desktop {
+        display: grid;
+        grid-template-columns: $nav-width 1fr;
+    }
+}
+
+.layout-default__main {
+    padding: var(--space-xl) var(--space-l);
+    padding-top: calc(var(--space-xl) + 3rem); // account for mobile toggle button
+
+    @include desktop {
+        padding: var(--space-xxl) var(--space-xl);
+    }
+}
